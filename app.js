@@ -1,34 +1,14 @@
-const menu = document.querySelector('#mobile-menu');
-const menuLinks = document.querySelector('.navbar_menu');
-
-//Display Mobile Menu
-
-const mobileMenu = () => {
-    menu.classList.toggle('is-active');
-    menuLinks.classList.toggle('active');
+'use strict';
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('#navigation');
+if (menu && nav) {
+  document.documentElement.classList.add('js');
+  const mobile = window.matchMedia('(max-width: 760px)');
+  function closeMenu() { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }
+  function syncMenu() { menu.hidden = !mobile.matches; closeMenu(); }
+  menu.addEventListener('click', () => { const open = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); });
+  nav.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); menu.focus(); } });
+  mobile.addEventListener('change', syncMenu);
+  syncMenu();
 }
-
-menu.addEventListener('click', mobileMenu);
-
-
-
-//"To Top" Button
-
-const scrollBtn = document.getElementById("scroll_up");
-
-// Show button after scrolling down 200px
-window.addEventListener("scroll", () => {
-    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-        scrollBtn.style.display = "block";
-    } else {
-        scrollBtn.style.display = "none";
-    }
-});
-
-// Scroll to top smoothly when clicked
-scrollBtn.addEventListener("click", () => {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-});
