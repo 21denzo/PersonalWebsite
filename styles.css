@@ -444,3 +444,13 @@ h3{
 @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
 }
+.form-status {
+  color: var(--accent);
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.form button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
